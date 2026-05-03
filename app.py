@@ -58,7 +58,7 @@ def get_messier_catalog():
         'M45 (Pleiades)': ('03h47m24s', '+24d07m00s'),
         'M51 (Whirlpool Galaxy)': ('13h29m52.7s', '+47d11m43s'),
         'M57 (Ring Nebula)': ('18h53m35.079s', '+33d01m45.03s'),
-        'M81 (Bode\\'s Galaxy)': ('09h55m33.17s', '+69d03m55s'),
+        'M81 (Bode\'s Galaxy)': ('09h55m33.17s', '+69d03m55s'),
         'M82 (Cigar Galaxy)': ('09h55m52.2s', '+69d40m47s'),
         'M101 (Pinwheel Galaxy)': ('14h03m12.51s', '+54d20m56.7s'),
         'M104 (Sombrero Galaxy)': ('12h39m59.4s', '-11d37m23s')
@@ -83,9 +83,13 @@ else:
     observer = Observer(location=earth_loc, name="User", timezone="UTC")
     
     # Time Setup
-    obs_time = Time(f"{obs_date} 12:00:00") # Noon UTC to compute the upcoming night
-    sunset = observer.sun_set_time(obs_time, which='next')
-    sunrise = observer.sun_rise_time(obs_time, which='next')
+    # Calculate local noon to find the upcoming sunset and sunrise
+    utc_offset = lon / 15.0 * u.hour
+    obs_midnight = Time(f"{obs_date} 00:00:00") - utc_offset
+    obs_noon = obs_midnight + 12 * u.hour
+    
+    sunset = observer.sun_set_time(obs_noon, which='next')
+    sunrise = observer.sun_rise_time(sunset, which='next')
     
     # Moon Info
     moon_illum = moon_illumination(sunset)

@@ -1,0 +1,8 @@
+streamlit
+astropy
+astroplan
+geopy
+matplotlib
+fpdf2
+pytz
+numpy
